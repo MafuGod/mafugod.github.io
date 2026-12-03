@@ -1676,3 +1676,47 @@ header nav {
 .rail-photo figcaption {
     pointer-events: none;
 }
+
+/* 惑星軌道の縦横比を修正 */
+
+.orbit {
+    --orbit-size: min(42vw, 600px);
+
+    width: var(--orbit-size);
+    height: var(--orbit-size);
+
+    min-width: var(--orbit-size);
+    min-height: var(--orbit-size);
+
+    aspect-ratio: 1 / 1;
+}
+
+/* 中心のアイコン */
+
+.orbit .orbit-center {
+    width: 25%;
+    height: 25%;
+
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+}
+
+.orbit .orbit-center img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+}
+
+/* スマートフォン */
+
+@media (max-width: 700px) {
+
+    .orbit {
+        --orbit-size: 65vw;
+    }
+
+}
