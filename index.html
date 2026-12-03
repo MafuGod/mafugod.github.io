@@ -236,5 +236,40 @@
             <span>MY / UNIVERSE © 2026</span>
             <span>MADE WITH CODE &amp; LOVE</span>
         </footer>
+        <!-- 鉄道写真の拡大表示 -->
+
+<div id="photo-lightbox"
+     class="photo-lightbox"
+     role="dialog"
+     aria-modal="true"
+     aria-label="写真の拡大表示"
+     hidden>
+
+    <button class="lightbox-close"
+            aria-label="閉じる">
+        ×
+    </button>
+
+    <button class="lightbox-prev"
+            aria-label="前の写真">
+        ←
+    </button>
+
+    <div class="lightbox-content">
+
+        <img id="lightbox-image" alt="">
+
+        <div id="lightbox-caption"></div>
+
+        <div id="lightbox-counter"></div>
+
+    </div>
+
+    <button class="lightbox-next"
+            aria-label="次の写真">
+        →
+    </button>
+
+</div>
     </body>
 </html>
