@@ -168,3 +168,271 @@ function setupCarousel(carousel) {
 }
 
 document.querySelectorAll('.carousel').forEach(setupCarousel);
+
+/* ========================================
+   鉄道写真のライトボックス
+======================================== */
+
+(() => {
+
+    const photos = Array.from(
+        document.querySelectorAll(".rail-photo")
+    );
+
+    const lightbox =
+        document.getElementById("photo-lightbox");
+
+    const image =
+        document.getElementById("lightbox-image");
+
+    const caption =
+        document.getElementById("lightbox-caption");
+
+    const counter =
+        document.getElementById("lightbox-counter");
+
+    if (!lightbox || photos.length === 0) {
+        return;
+    }
+
+    const closeButton =
+        lightbox.querySelector(".lightbox-close");
+
+    const prevButton =
+        lightbox.querySelector(".lightbox-prev");
+
+    const nextButton =
+        lightbox.querySelector(".lightbox-next");
+
+    let currentPhoto = 0;
+    let previousOverflow = "";
+    let previousFocus = null;
+
+
+    /* 写真の表示 */
+
+    function showPhoto(index) {
+
+        currentPhoto =
+            (index + photos.length) % photos.length;
+
+        const photo = photos[currentPhoto];
+
+        const photoElement =
+            photo.querySelector(".rail-image");
+
+        const background =
+            getComputedStyle(photoElement).backgroundImage;
+
+        const match =
+            background.match(/url\(["']?(.*?)["']?\)/);
+
+        const description =
+            photo.querySelector("figcaption strong");
+
+        if (match) {
+            image.src = match[1];
+        } else {
+            image.removeAttribute("src");
+        }
+
+        caption.textContent =
+            description ? description.textContent : "";
+
+        image.alt = caption.textContent;
+
+        counter.textContent =
+            `${currentPhoto + 1} / ${photos.length}`;
+
+    }
+
+
+    /* 拡大画面を開く */
+
+    function openPhoto(index) {
+
+        previousFocus = document.activeElement;
+        previousOverflow = document.body.style.overflow;
+
+        showPhoto(index);
+
+        lightbox.hidden = false;
+
+        document.body.style.overflow = "hidden";
+
+        closeButton.focus();
+
+    }
+
+
+    /* 拡大画面を閉じる */
+
+    function closePhoto() {
+
+        lightbox.hidden = true;
+
+        document.body.style.overflow = previousOverflow;
+
+        if (previousFocus) {
+            previousFocus.focus({
+                preventScroll: true
+            });
+        }
+
+    }
+
+
+    /* 写真のクリック・タップ */
+
+    photos.forEach((photo, index) => {
+
+        const photoElement =
+            photo.querySelector(".rail-image");
+
+        if (!photoElement) {
+            return;
+        }
+
+        photoElement.tabIndex = 0;
+
+        photoElement.setAttribute("role", "button");
+
+        photoElement.setAttribute(
+            "aria-label",
+            "写真を拡大表示"
+        );
+
+        let startX = 0;
+        let startY = 0;
+        let moved = false;
+
+        photoElement.addEventListener("pointerdown", event => {
+
+            startX = event.clientX;
+            startY = event.clientY;
+
+            moved = false;
+
+        });
+
+        photoElement.addEventListener("pointermove", event => {
+
+            if (
+                Math.abs(event.clientX - startX) > 10 ||
+                Math.abs(event.clientY - startY) > 10
+            ) {
+                moved = true;
+            }
+
+        });
+
+        photoElement.addEventListener("pointercancel", () => {
+
+            moved = true;
+
+        });
+
+        photoElement.addEventListener("click", event => {
+
+            event.stopPropagation();
+
+            if (!moved) {
+                openPhoto(index);
+            }
+
+        });
+
+        photoElement.addEventListener("keydown", event => {
+
+            if (event.key === "Enter" || event.key === " ") {
+
+                event.preventDefault();
+                event.stopPropagation();
+
+                openPhoto(index);
+
+            }
+
+        });
+
+    });
+
+
+    /* 操作ボタン */
+
+    closeButton.addEventListener("click", closePhoto);
+
+    prevButton.addEventListener("click", () => {
+
+        showPhoto(currentPhoto - 1);
+
+    });
+
+    nextButton.addEventListener("click", () => {
+
+        showPhoto(currentPhoto + 1);
+
+    });
+
+
+    /* 背景クリックで閉じる */
+
+    lightbox.addEventListener("click", event => {
+
+        if (event.target === lightbox) {
+            closePhoto();
+        }
+
+    });
+
+
+    /* キーボード操作 */
+
+    document.addEventListener("keydown", event => {
+
+        if (lightbox.hidden) {
+            return;
+        }
+
+        if (event.key === "Escape") {
+
+            event.preventDefault();
+            closePhoto();
+
+        } else if (event.key === "ArrowLeft") {
+
+            event.preventDefault();
+            showPhoto(currentPhoto - 1);
+
+        } else if (event.key === "ArrowRight") {
+
+            event.preventDefault();
+            showPhoto(currentPhoto + 1);
+
+        } else if (event.key === "Tab") {
+
+            const buttons = [
+                closeButton,
+                prevButton,
+                nextButton
+            ];
+
+            const index = buttons.indexOf(
+                document.activeElement
+            );
+
+            const direction = event.shiftKey ? -1 : 1;
+
+            const nextIndex =
+                (index + direction + buttons.length) %
+                buttons.length;
+
+            event.preventDefault();
+
+            buttons[nextIndex].focus();
+
+        }
+
+    });
+
+})();
