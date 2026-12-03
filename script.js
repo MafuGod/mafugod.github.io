@@ -91,35 +91,57 @@ function setupCarousel(carousel) {
     }
 
     function center(index, smooth = true) {
-        index = Math.max(0, Math.min(cards.length - 1, index));
-        target = index;
-        mark(index);
-        const trackRect = track.getBoundingClientRect();
-        const cardRect = cards[index].getBoundingClientRect();
-        const delta = cardRect.left + cardRect.width / 2 - trackRect.left - track.clientWidth / 2;
-        track.scrollTo({
-            left: track.scrollLeft + delta,
-            behavior: smooth && !reducedMotion.matches ? 'smooth' : 'instant'
-        });
-        clearTimeout(scrollTimer);
-        scrollTimer = setTimeout(sync, 250);
-    }
+    index = Math.max(
+        0,
+        Math.min(cards.length - 1, index)
+    );
+
+    target = index;
+    mark(index);
+
+    const card = cards[index];
+
+    const position =
+        card.offsetLeft +
+        card.offsetWidth / 2 -
+        track.clientWidth / 2;
+
+    track.scrollTo({
+        left: position,
+        behavior:
+            smooth && !reducedMotion.matches
+                ? 'smooth'
+                : 'auto'
+    });
+
+    clearTimeout(scrollTimer);
+
+    scrollTimer = setTimeout(sync, 250);
+}
 
     function sync() {
-        target = null;
-        const middle = track.getBoundingClientRect().left + track.clientWidth / 2;
-        let closest = 0;
-        let distance = Infinity;
-        cards.forEach((card, i) => {
-            const rect = card.getBoundingClientRect();
-            const d = Math.abs(rect.left + rect.width / 2 - middle);
-            if (d < distance) {
-                closest = i;
-                distance = d;
-            }
-        });
-        mark(closest);
-    }
+    target = null;
+
+    const middle =
+        track.scrollLeft + track.clientWidth / 2;
+
+    let closest = 0;
+    let distance = Infinity;
+
+    cards.forEach((card, i) => {
+        const cardCenter =
+            card.offsetLeft + card.offsetWidth / 2;
+
+        const d = Math.abs(cardCenter - middle);
+
+        if (d < distance) {
+            closest = i;
+            distance = d;
+        }
+    });
+
+    mark(closest);
+}
 
     previous.addEventListener('click', () => center(active - 1));
     next.addEventListener('click', () => center(active + 1));
