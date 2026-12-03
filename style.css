@@ -1767,3 +1767,22 @@ header nav {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
 }
+
+/* SNSロゴ画像 */
+
+.social-links .sns-icon {
+    display: block;
+
+    width: 22px;
+    height: 22px;
+
+    object-fit: contain;
+
+    flex-shrink: 0;
+
+    transition: transform 0.25s ease;
+}
+
+.social-links a:hover .sns-icon {
+    transform: scale(1.15);
+}
