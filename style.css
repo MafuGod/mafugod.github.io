@@ -1446,3 +1446,26 @@ header nav {
         flex-wrap: wrap;
     }
 }
+
+/* 惑星軌道の中心画像 */
+
+.orbit-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 28%;
+    aspect-ratio: 1 / 1;
+
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    border-radius: 50%;
+
+    border: 2px solid var(--accent);
+
+    box-shadow:
+        0 0 20px var(--accent),
+        0 0 40px rgba(120, 180, 255, 0.2);
+
+    z-index: 1;
+}
