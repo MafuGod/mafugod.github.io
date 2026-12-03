@@ -1479,3 +1479,186 @@ header nav {
     object-position: center;
     border-radius: 50%;
 }
+
+/* ========================================
+   鉄道写真のライトボックス
+======================================== */
+
+.rail-photo .rail-image {
+    cursor: zoom-in;
+}
+
+.photo-lightbox[hidden] {
+    display: none;
+}
+
+.photo-lightbox {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 65px 60px;
+
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(12px);
+
+    color: #ffffff;
+    z-index: 10000;
+
+    animation: lightbox-fade 0.25s ease-out;
+}
+
+/* 拡大画像 */
+
+.lightbox-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    animation: lightbox-zoom 0.3s ease-out;
+}
+
+#lightbox-image {
+    display: block;
+
+    max-width: 100%;
+    max-height: 75vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+
+    border-radius: 6px;
+
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* 写真の説明 */
+
+#lightbox-caption {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 16px;
+}
+
+#lightbox-counter {
+    margin-top: 8px;
+    color: #aaaaaa;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* 操作ボタン */
+
+.photo-lightbox button {
+    position: absolute;
+
+    width: 46px;
+    height: 46px;
+
+    display: grid;
+    place-items: center;
+
+    padding: 0;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+
+    font-size: 25px;
+    cursor: pointer;
+
+    transition:
+        background 0.2s,
+        transform 0.2s;
+}
+
+.photo-lightbox button:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.1);
+}
+
+.lightbox-close {
+    top: 20px;
+    right: 20px;
+}
+
+.lightbox-prev {
+    top: calc(50% - 23px);
+    left: 12px;
+}
+
+.lightbox-next {
+    top: calc(50% - 23px);
+    right: 12px;
+}
+
+/* アニメーション */
+
+@keyframes lightbox-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes lightbox-zoom {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 700px) {
+
+    .photo-lightbox {
+        padding: 60px 12px 90px;
+    }
+
+    #lightbox-image {
+        max-height: 65vh;
+    }
+
+    #lightbox-caption {
+        font-size: 14px;
+    }
+
+    .lightbox-prev {
+        top: auto;
+        bottom: 20px;
+        left: 25%;
+    }
+
+    .lightbox-next {
+        top: auto;
+        bottom: 20px;
+        right: 25%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .photo-lightbox,
+    .lightbox-content {
+        animation: none;
+    }
+}
