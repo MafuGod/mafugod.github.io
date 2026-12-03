@@ -303,44 +303,58 @@ document.querySelectorAll('.carousel').forEach(setupCarousel);
         );
 
         let startX = 0;
-        let startY = 0;
-        let moved = false;
+let startY = 0;
+let moved = false;
+let pressing = false;
 
-        photoElement.addEventListener("pointerdown", event => {
+photoElement.addEventListener("pointerdown", event => {
 
-            startX = event.clientX;
-            startY = event.clientY;
+    startX = event.clientX;
+    startY = event.clientY;
 
-            moved = false;
+    moved = false;
+    pressing = true;
 
-        });
+});
 
-        photoElement.addEventListener("pointermove", event => {
+photoElement.addEventListener("pointermove", event => {
 
-            if (
-                Math.abs(event.clientX - startX) > 10 ||
-                Math.abs(event.clientY - startY) > 10
-            ) {
-                moved = true;
-            }
+    if (!pressing) {
+        return;
+    }
 
-        });
+    if (
+        Math.abs(event.clientX - startX) > 10 ||
+        Math.abs(event.clientY - startY) > 10
+    ) {
+        moved = true;
+    }
 
-        photoElement.addEventListener("pointercancel", () => {
+});
 
-            moved = true;
+photoElement.addEventListener("pointerup", () => {
 
-        });
+    pressing = false;
 
-        photoElement.addEventListener("click", event => {
+});
 
-            event.stopPropagation();
+photoElement.addEventListener("pointercancel", () => {
 
-            if (!moved) {
-                openPhoto(index);
-            }
+    pressing = false;
+    moved = true;
 
-        });
+});
+
+photoElement.addEventListener("click", event => {
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (event.detail === 0 || !moved) {
+        openPhoto(index);
+    }
+
+});
 
         photoElement.addEventListener("keydown", event => {
 
