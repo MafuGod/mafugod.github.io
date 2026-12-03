@@ -1720,3 +1720,53 @@ header nav {
     }
 
 }
+
+.project-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 推し活カードのリンク */
+
+.favorite-link {
+    position: relative;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+/* 右下のリンクアイコン */
+
+.favorite-arrow {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+
+    color: white;
+    background: rgba(0, 0, 0, 0.2);
+
+    font-size: 22px;
+
+    transition:
+        transform 0.25s,
+        background 0.25s,
+        color 0.25s;
+}
+
+.favorite-link:hover .favorite-arrow {
+    transform: rotate(10deg) scale(1.1);
+    background: white;
+    color: black;
+}
