@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ライブ・イベント記録 | MY UNIVERSE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans+JP:wght@100..900&amp;display=swap">
+    <link rel="stylesheet" href="../style.css?v=2.4">
+    <link rel="stylesheet" href="favorites.css?v=2.3">
+    <link rel="stylesheet" href="archive.css?v=1">
+    <script src="../script.js?v=2.2" defer></script>
+</head>
+<body class="detail-page">
+    <header>
+        <a href="../index.html#favorites" class="back-link">← BACK TO FAVORITES</a>
+        <button class="theme-toggle" type="button" aria-label="ライトモードに切り替える" aria-pressed="false">
+            <span class="theme-sun" aria-hidden="true">☀</span>
+            <span class="theme-moon" aria-hidden="true">☾</span>
+        </button>
+    </header>
+    <main class="favorite-detail archive-page">
+        <section class="detail-hero">
+            <div class="detail-photo">
+                <img src="../images/event.jpg" alt="ライブ・イベント記録">
+            </div>
+            <div class="detail-profile">
+                <small>MY FAVORITE / 02</small>
+                <h1>ライブ・イベント記録</h1>
+                <p>参加したライブやイベントの思い出を記録するページ。</p>
+            </div>
+        </section>
+        <section class="detail-section">
+            <h2>EVENT LOG</h2>
+            <p>参加したライブやイベントの記録。</p>
+            <div class="event-timeline">
+                <!-- イベントを追加する場合は article 全体をコピー -->
+                <article class="event-entry">
+                    <div class="event-date">YYYY.MM.DD</div>
+                    <div class="event-card">
+                        <img src="../images/event.jpg" alt="イベントの写真" loading="lazy">
+                        <div class="archive-copy">
+                            <small>LIVE / EVENT</small>
+                            <h3>イベント名</h3>
+                            <p>会場：会場名</p>
+                            <p>ここにイベントの感想や思い出を書きます。</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <div class="archive-links">
+            <a href="oshi.html" class="hero-link">推し紹介 ↗</a>
+            <a href="collection.html" class="hero-link">グッズ紹介 ↗</a>
+            <a href="../index.html#favorites" class="hero-link">← BACK TO FAVORITES</a>
+        </div>
+    </main>
+</body>
+</html>

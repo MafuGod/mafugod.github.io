@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>グッズ・お気に入り | MY UNIVERSE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans+JP:wght@100..900&amp;display=swap">
+    <link rel="stylesheet" href="../style.css?v=2.4">
+    <link rel="stylesheet" href="favorites.css?v=2.3">
+    <link rel="stylesheet" href="archive.css?v=1">
+    <script src="../script.js?v=2.2" defer></script>
+</head>
+<body class="detail-page">
+    <header>
+        <a href="../index.html#favorites" class="back-link">← BACK TO FAVORITES</a>
+        <button class="theme-toggle" type="button" aria-label="ライトモードに切り替える" aria-pressed="false">
+            <span class="theme-sun" aria-hidden="true">☀</span>
+            <span class="theme-moon" aria-hidden="true">☾</span>
+        </button>
+    </header>
+    <main class="favorite-detail archive-page">
+        <section class="detail-hero">
+            <div class="detail-photo">
+                <img src="../images/collection.jpg" alt="グッズ・お気に入り">
+            </div>
+            <div class="detail-profile">
+                <small>MY FAVORITE / 03</small>
+                <h1>グッズ・お気に入り</h1>
+                <p>好きなものを少しずつ集めたコレクション。</p>
+            </div>
+        </section>
+        <section class="detail-section">
+            <h2>MY COLLECTION</h2>
+            <p>お気に入りのグッズを紹介します。</p>
+            <div class="collection-grid">
+                <!-- グッズを追加する場合は article 全体をコピー -->
+                <article class="collection-card">
+                    <img src="../images/collection.jpg" alt="グッズの写真" loading="lazy">
+                    <div class="archive-copy">
+                        <small>GOODS / 01</small>
+                        <h3>グッズ名</h3>
+                        <p>購入した場所やお気に入りのポイントなど。</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <div class="archive-links">
+            <a href="oshi.html" class="hero-link">推し紹介 ↗</a>
+            <a href="event.html" class="hero-link">イベント記録 ↗</a>
+            <a href="../index.html#favorites" class="hero-link">← BACK TO FAVORITES</a>
+        </div>
+    </main>
+</body>
+</html>
