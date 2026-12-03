@@ -1,0 +1,18 @@
+<!doctype html><html lang="ja">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTTP PANIC! 30</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="damageFX" id="damageFX" aria-hidden="true"></div><div class="judgeFlash" id="judgeFlash" aria-hidden="true"></div>
+<main data-health="normal"><header><h1>HTTP PANIC!</h1><div><span id="stage">STAGE 01</span> <button class="sound" id="sound">音 OFF</button></div></header><div class="stats"><div><small>SCORE</small><b id="score">0</b></div><div><small id="timeLabel">TIME</small><b id="time">60</b></div><div><small>SERVER</small><div class="hearts" id="hp">♥♥♥♥♥</div><div class="healthStatus" id="healthStatus">正常稼働</div></div></div><div class="meter"><i id="clock"></i></div><div class="network" id="network"><div class="wire"></div><span class="flowLabel req">REQUEST →</span><span class="flowLabel res">← RESPONSE</span><div class="node">CLIENT</div><div class="node serverRack"><span class="rackLabel">SERVER</span><span class="rackRow"></span><span class="rackRow"></span><span class="rackRow"></span></div><i class="smoke"></i><i class="smoke s2"></i><span class="damageText" id="damageText">−1 HP</span></div><div class="event" id="event" hidden></div><div class="desk">
+<section class="panel"><div class="label">01 / 受信した通信</div><div class="request" id="request"><small>GET</small><b>待機中</b></div><div class="meter deadline"><i id="deadline"></i></div><div class="deadlineText" id="deadlineText">—</div><div class="queueTitle" id="queueTitle">待機中 0件 · 待機中も時間経過</div><div class="queue" id="queue"></div></section>
+
+<section class="panel"><div class="label">02 / ページ一覧</div><div id="files"></div></section>
+</div><div class="verdictSlot"><div class="notice" id="notice">ページ一覧とURLを見比べよう</div><div class="judgeBadge" id="judgeBadge" aria-hidden="true"><span class="judgeCode" id="judgeCode">200</span><span class="judgeText" id="judgeText">CORRECT</span><span class="judgeSub" id="judgeSub">+100</span></div></div><div class="controls"><div class="controlsPanel" id="controlsPanel"><div class="label">03 / 返信する</div><div class="repairWrap"><button class="repair" id="repair" hidden><span class="coolTitle">EMERGENCY COOLING</span><span class="coolSub">判定を中断して、長押しで50°C以下まで冷却</span><span class="coolMeta"><span class="heatrow"><b id="temp">96°C</b><span>目標 50°C</span></span><small id="heatleft">9.0秒</small></span><span class="heatmeter"><i id="tempbar"></i><em></em></span></button></div><div class="keys" id="keys"></div><div class="hint">PC：1〜5で返信 / Space長押しで冷却</div></div></div></main>
+<div class="overlay" id="overlay"><div class="modal" id="modal"><h2>HTTP PANIC!</h2><p>アクセスされたページを探して、返信しよう。<br>あれば <b>200</b>、なければ <b>404</b>。<br>まずはこの2つだけ！</p><div class="mode"><button id="normal" class="active">60秒</button><button id="endless">エンドレス</button></div><button class="action" id="start">プレイ開始</button><p style="font-size:12px;color:#a9b2cd">60秒のスコアアタック</p></div></div><div class="eventIntro" id="eventIntro" aria-hidden="true"><div class="eventCard"><small id="eventKicker"></small><strong id="eventHeadline"></strong><p id="eventDetail"></p></div></div>
+<script src="game.js"></script>
+</body>
+</html>
