@@ -1662,3 +1662,17 @@ header nav {
         animation: none;
     }
 }
+
+/* 鉄道写真のクリック判定 */
+
+.rail-photo {
+    cursor: zoom-in;
+}
+
+.rail-photo .rail-image {
+    pointer-events: auto;
+}
+
+.rail-photo figcaption {
+    pointer-events: none;
+}
