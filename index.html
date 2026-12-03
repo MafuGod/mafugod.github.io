@@ -99,7 +99,7 @@
   <span class="pink">"univ"</span>: "University of Electro-Communication",
   <span class="pink">"major"</span>: "Mathematical Information",
   <span class="pink">"MBTI"</span>: "INTP-T",
-  <span class="pink">"Qualification"</span>: [
+  <span class="pink">"qualification"</span>: [
     "Eiken Pre-1st Grade",
     "Regular driver's license (AT only)"
   ],
@@ -117,21 +117,30 @@
                 <div class="carousel" aria-label="制作したゲーム">
                     <div class="carousel-track" tabindex="0" aria-label="カード一覧">
                         <article class="project">
-                            <div aria-hidden="true" class="project-visual code-visual">
-                                <span>GET /index.html</span>
-                                <span>HTTP/1.1 <b>200 OK</b></span>
-                                <span>▁ ▃ ▅ ▂ ▇ ▄ ▆</span>
-                            </div>
-                            <small>01 / BROWSER GAME</small>
-                            <h3>HTTP Game</h3>
-                            <p>HTTP通信を題材にしたブラウザゲーム。</p>
-                            <div class="tags">
-                                <span>HTML</span>
-                                <span>CSS</span>
-                                <span>JavaScript</span>
-                            </div>
-                            <p class="pending">公開リンク準備中</p>
-                        </article>
+
+    <div class="project-visual http-visual">
+        <img src="images/http-game.jpg"
+             alt="HTTP Game">
+    </div>
+
+    <small>01 / BROWSER GAME</small>
+
+    <h3>HTTP Game</h3>
+
+    <p>HTTP通信を題材としたブラウザゲーム。</p>
+
+    <div class="tags">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+    </div>
+
+    <a href="/games/http/index.html"
+       class="hero-link">
+        PLAY GAME ↗
+    </a>
+
+</article>
                         <article class="project">
                             <div aria-hidden="true" class="project-visual next-visual">&lt;/&gt;<span>WORK IN PROGRESS</span></div>
                             <small>02 / NEXT PROJECT</small>
@@ -166,28 +175,46 @@
                 </div>
                 <div class="photo-grid">
                     <figure class="photo wide reveal">
-                        <div class="photo-image photo-1"></div>
-                        <figcaption>
-                            <small>01 / OSHI</small>
-                            <strong>推し紹介</strong>
-                            <span>♡</span>
-                        </figcaption>
+                        <a class="favorite-card favorite-link"
+                            href="/favorites/oshi.html"
+                           style="--photo: url('images/oshi.jpg');">
+
+                            <div>
+                                <small>01 / OSHI</small>
+                                <h3>推し紹介</h3>
+                            </div>
+
+                            <span class="favorite-arrow">↗</span>
+
+                            </a>
                     </figure>
                     <figure class="photo reveal">
-                        <div class="photo-image photo-2"></div>
-                        <figcaption>
-                            <small>02 / MEMORIES</small>
-                            <strong>ライブ・イベント記録</strong>
-                            <span>✦</span>
-                        </figcaption>
+                        <a class="favorite-card favorite-link"
+                            href="/favorites/event.html"
+                           style="--photo: url('images/event.jpg');">
+
+                            <div>
+                                <small>02 / MEMORIES</small>
+                                <h3>ライブ・イベント記録</h3>
+                            </div>
+
+                            <span class="favorite-arrow">↗</span>
+
+                            </a>
                     </figure>
                     <figure class="photo reveal">
-                        <div class="photo-image photo-3"></div>
-                        <figcaption>
-                            <small>03 / COLLECTION</small>
-                            <strong>グッズ・お気に入り</strong>
-                            <span>♡</span>
-                        </figcaption>
+                        <a class="favorite-card favorite-link"
+                            href="/favorites/collection.html"
+                           style="--photo: url('images/collection.jpg');">
+
+                            <div>
+                                <small>03 / COLLECTION</small>
+                                <h3>グッズ・お気に入り</h3>
+                            </div>
+
+                            <span class="favorite-arrow">↗</span>
+
+                            </a>
                     </figure>
                 </div>
             </section>
