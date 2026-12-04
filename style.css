@@ -1946,8 +1946,6 @@ header nav {
     color: var(--pink);
 }
 
-/* ライトモード */
-
 :root[data-theme="light"] .news-category.news-site {
     color: #7650b0;
 }
