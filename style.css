@@ -1804,3 +1804,243 @@ header nav {
 
     scale: 1.0;
 }
+
+
+/* ========================================
+   NEWS / 更新情報
+======================================== */
+
+.news-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 65px 30px;
+    scroll-margin-top: 100px;
+}
+
+.news-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.news-label span {
+    color: var(--accent);
+    animation: news-pulse 2s infinite;
+}
+
+.news-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+}
+
+.news-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    margin: 25px 0;
+}
+
+.news-heading h2 {
+    margin: 0;
+    font-size: clamp(40px, 6vw, 65px);
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+.news-heading h2 span {
+    color: var(--accent);
+}
+
+.news-heading small {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* 更新情報の各行 */
+
+.news-item {
+    display: grid;
+    grid-template-columns: 110px 75px 1fr 24px;
+    align-items: center;
+    gap: 20px;
+
+    padding: 20px 10px;
+
+    border-top: 1px solid var(--line);
+
+    color: var(--ink);
+    text-decoration: none;
+
+    transition:
+        background-color 0.25s,
+        padding 0.25s;
+}
+
+.news-item:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+.news-item:hover {
+    background-color: var(--surface);
+    padding-left: 18px;
+}
+
+.news-date {
+    color: var(--muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.news-category {
+    padding: 4px 8px;
+
+    border: 1px solid currentColor;
+    border-radius: 4px;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.news-title {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.news-arrow {
+    color: var(--muted);
+    transition: transform 0.25s;
+}
+
+.news-item:hover .news-arrow {
+    transform: translate(4px, -4px);
+    color: var(--accent);
+}
+
+
+/* カテゴリー別の色 */
+
+.news-category.site {
+    color: #ae91ee;
+}
+
+.news-category.game {
+    color: var(--accent);
+}
+
+.news-category.photo {
+    color: #64b593;
+}
+
+.news-category.oshi {
+    color: var(--pink);
+}
+
+:root[data-theme="light"] .news-category.site {
+    color: #7650b0;
+}
+
+:root[data-theme="light"] .news-category.photo {
+    color: #297858;
+}
+
+
+/* 更新履歴の展開ボタン */
+
+.news-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+#news-more {
+    background: transparent;
+    border: none;
+
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    padding: 10px 0;
+    cursor: pointer;
+
+    transition: transform 0.25s;
+}
+
+#news-more:hover {
+    transform: translateX(5px);
+}
+
+
+/* 点滅アニメーション */
+
+@keyframes news-pulse {
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+
+}
+
+
+/* スマートフォン対応 */
+
+@media (max-width: 700px) {
+
+    .news-section {
+        padding: 40px 20px;
+    }
+
+    .news-item {
+        grid-template-columns: 95px 65px 1fr 16px;
+        gap: 8px;
+
+        padding: 15px 5px;
+    }
+
+    .news-date {
+        font-size: 11px;
+    }
+
+    .news-category {
+        font-size: 9px;
+    }
+
+    .news-title {
+        grid-column: 1 / 4;
+        font-size: 13px;
+    }
+
+    .news-arrow {
+        grid-column: 4;
+        grid-row: 2;
+    }
+
+    .news-heading small {
+        font-size: 9px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .news-label span {
+        animation: none;
+    }
+
+}
