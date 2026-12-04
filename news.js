@@ -102,8 +102,8 @@ const newsData = [
             const category = document.createElement("span");
 
             category.className =
-                "news-category " +
-                news.category.toLowerCase();
+             "news-category news-" +
+            news.category.toLowerCase();
 
             category.textContent = news.category;
 
