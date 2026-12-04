@@ -564,7 +564,7 @@ function start() {
 
 // モード別のランク基準
 function rankThresholds() {
-    return mode === 'normal' ? [[0, 'D'], [1600, 'C'], [3500, 'B'], [6000, 'A'], [9000, 'S'], [11500, 'SS']] : [[0, 'D'], [6000, 'C'], [15000, 'B'], [28000, 'A'], [45000, 'S'], [80000, 'SS']];
+    return mode === 'normal' ? [[0, 'D'], [2000, 'C'], [4000, 'B'], [6000, 'A'], [9000, 'S'], [12000, 'SS']] : [[0, 'D'], [6000, 'C'], [15000, 'B'], [30000, 'A'], [50000, 'S'], [80000, 'SS']];
 }
 function rankFor(n) {
     return rankThresholds().filter(([v]) => n >= v).at(-1)[1];
