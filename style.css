@@ -1930,27 +1930,29 @@ header nav {
 
 /* カテゴリー別の色 */
 
-.news-category.site {
+.news-category.news-site {
     color: #ae91ee;
 }
 
-.news-category.game {
+.news-category.news-game {
     color: var(--accent);
 }
 
-.news-category.photo {
+.news-category.news-photo {
     color: #64b593;
 }
 
-.news-category.oshi {
+.news-category.news-oshi {
     color: var(--pink);
 }
 
-:root[data-theme="light"] .news-category.site {
+/* ライトモード */
+
+:root[data-theme="light"] .news-category.news-site {
     color: #7650b0;
 }
 
-:root[data-theme="light"] .news-category.photo {
+:root[data-theme="light"] .news-category.news-photo {
     color: #297858;
 }
 
