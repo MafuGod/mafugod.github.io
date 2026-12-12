@@ -8,6 +8,13 @@
 const newsData = [
 
     {
+        date: "2026.12.05",
+        category: "GAME",
+        title: "ゲーム”HTTP PANIC!”の修正を行いました。",
+        link: "#works"
+    },
+
+    {
         date: "2026.12.04",
         category: "SITE",
         title: "NEWS欄を追加しました。",
@@ -17,7 +24,7 @@ const newsData = [
     {
         date: "2026.12.04",
         category: "GAME",
-        title: "ゲームを公開しました。",
+        title: "ゲーム”HTTP PANIC!”を公開しました。",
         link: "#works"
     },
 
